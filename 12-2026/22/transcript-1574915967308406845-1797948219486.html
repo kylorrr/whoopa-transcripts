@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transcript – #ticket-ed7qq</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#313338;color:#dbdee1;font-family:'gg sans','Noto Sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.375}
+    a{color:#00aff4;text-decoration:none}
+    /* ── Topbar ── */
+    .ch-topbar{display:flex;align-items:center;gap:12px;background:#2b2d31;padding:12px 20px;border-bottom:1px solid #1e1f22;position:sticky;top:0;z-index:10}
+    .ch-topbar-icon{font-size:22px;color:#80848e}
+    .ch-topbar-name{font-weight:700;font-size:16px;color:#f2f3f5}
+    .ch-topbar-topic{font-size:13px;color:#80848e;margin-left:8px;padding-left:8px;border-left:1px solid #3f4147;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    /* ── Info banner ── */
+    .ch-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:#1e1f22;border-bottom:1px solid #1e1f22}
+    .ch-info-cell{background:#2b2d31;padding:12px 20px}
+    .ch-info-label{font-size:11px;font-weight:700;color:#80848e;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+    .ch-info-value{font-size:14px;color:#dbdee1}
+    /* ── Messages ── */
+    .ch-messages{padding:20px 0; overflow-wrap: anywhere;}
+    /* ── Date divider ── */
+    .ch-date-divider{display:flex;align-items:center;gap:8px;margin:20px 20px 8px;color:#80848e;font-size:12px;font-weight:600}
+    .ch-date-divider::before,.ch-date-divider::after{content:'';flex:1;height:1px;background:#3f4147}
+    /* ── Message group (new author) ── */
+    .ch-msg-group{display:flex;gap:16px;padding:2px 20px;margin-top:16px}
+    .ch-msg-group:hover{background:#2e3035}
+    /* ── Continuation (same author) ── */
+    .ch-msg-cont{display:flex;align-items:baseline;gap:16px;padding:1px 20px;padding-left:72px}
+    .ch-msg-cont:hover{background:#2e3035}
+    .ch-ts-mini{font-size:11px;color:transparent;min-width:36px;text-align:right;flex-shrink:0;transition:color .1s}
+    .ch-msg-cont:hover .ch-ts-mini{color:#80848e}
+    /* ── Avatar ── */
+    .ch-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#fff;margin-top:2px;overflow:hidden}
+    /* ── Message body ── */
+    .ch-msg-body{flex:1;min-width:0}
+    .ch-msg-header{display:flex;align-items:baseline;gap:8px;margin-bottom:2px;flex-wrap:wrap}
+    .ch-author{font-weight:600;font-size:15px}
+    .ch-author.bot{color:#5865f2}
+    .ch-author.owner{color:#dbdee1}
+    .ch-author.staff{color:#57f287}
+    .ch-author.other{color:#dbdee1}
+    .ch-bot-badge{display:inline-block;background:#5865f2;color:#fff;font-size:10px;font-weight:500;padding:1px 4px;border-radius:3px;vertical-align:middle;margin-left:4px;line-height:1.4}
+    .ch-ts{font-size:12px;color:#80848e;font-weight:400}
+    .ch-msg-text{color:#dbdee1;font-size:15px;line-height:1.4}
+    /* ── Markdown & Mentions ── */
+    strong { font-weight: 700; }
+    em { font-style: italic; }
+    u { text-decoration: underline; text-underline-offset: 2px; }
+    del { text-decoration: line-through; }
+    code { background: #2b2d31; font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; font-size: 13.5px; padding: 0.2em; border-radius: 3px; }
+    pre { background: #2b2d31; border: 1px solid #1e1f22; padding: 8px; border-radius: 4px; margin: 6px 0; overflow-x: auto; }
+    pre code { background: transparent; padding: 0; border-radius: 0; }
+    .ch-mention { background: rgba(88, 101, 242, 0.3); color: #c9cdfb; padding: 0 3px; border-radius: 3px; font-weight: 500; cursor: pointer; transition: background 0.1s; }
+    .ch-mention:hover { background: #5865f2; color: #fff; }
+    .ch-author[title] { cursor: pointer; }
+    .ch-author[title]:hover { text-decoration: underline; }
+    /* ── Embeds & Attachments ── */
+    .ch-embed {background: #2b2d31; border-left: 4px solid #202225; border-radius: 4px; padding: 12px; margin-top: 8px; max-width: 520px;}
+    .ch-embed-title {font-weight: 600; margin-bottom: 4px;}
+    .ch-embed-desc {font-size: 14px; margin-bottom: 8px; color:#dbdee1;}
+    .ch-embed-fields {display: flex; flex-wrap: wrap; gap: 8px;}
+    .ch-embed-field {flex: 1 1 100%;}
+    .ch-embed-field.inline {flex: 1 1 calc(33% - 8px); min-width: 150px;}
+    .ch-embed-field-name {font-size: 13px; font-weight: 600; color: #dbdee1; margin-bottom: 2px;}
+    .ch-embed-field-value {font-size: 13px; color: #dbdee1;}
+    .ch-attachment {margin-top: 8px;}
+    .ch-attachment img {max-width: 400px; max-height: 300px; border-radius: 4px;}
+    /* ── Footer ── */
+    .ch-footer{padding:20px;text-align:center;font-size:12px;color:#80848e;border-top:1px solid #3f4147;margin-top:12px}
+    .ch-footer strong{color:#dbdee1}
+    /* ── Modal ── */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 100; opacity: 0; transition: opacity 0.2s; }
+    .modal-overlay.open { opacity: 1; display: flex; }
+    .modal-card { background: #232428; width: 340px; border-radius: 8px; box-shadow: 0 8px 16px rgba(0,0,0,0.24); overflow: hidden; position: relative; transform: scale(0.95); transition: transform 0.2s; }
+    .modal-overlay.open .modal-card { transform: scale(1); }
+    .modal-banner { height: 105px; background: #5865f2; }
+    .modal-avatar-wrapper { position: absolute; top: 60px; left: 16px; background: #232428; padding: 6px; border-radius: 50%; }
+    .modal-avatar { width: 80px; height: 80px; border-radius: 50%; background: #1e1f22; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: white; }
+    .modal-avatar img { width: 100%; height: 100%; display: none; object-fit: cover; }
+    .modal-content-p { padding: 50px 16px 16px 16px; color: #dbdee1; }
+    .modal-username { font-size: 20px; font-weight: 700; color: #f2f3f5; word-break: break-all; }
+    .modal-tag { font-size: 14px; color: #b5bac1; margin-bottom: 12px; }
+    .modal-divider { height: 1px; background: #3f4147; margin: 12px 0; }
+    .modal-section h3 { font-size: 12px; font-weight: 700; color: #f2f3f5; text-transform: uppercase; margin-bottom: 6px; }
+    .modal-section p { font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="ch-topbar">
+    <span class="ch-topbar-icon">#</span>
+    <span class="ch-topbar-name">ticket-ed7qq</span>
+    <span class="ch-topbar-topic">💰 Purchase &mdash; Ticket transcript</span>
+  </div>
+
+  <div class="ch-info">
+    <div class="ch-info-cell"><div class="ch-info-label">Tipo Ticket</div><div class="ch-info-value">💰 Purchase</div></div>
+    <div class="ch-info-cell"><div class="ch-info-label">Utente</div><div class="ch-info-value">ed7qq</div></div>
+    <div class="ch-info-cell"><div class="ch-info-label">Staff (Claim)</div><div class="ch-info-value">49rbe9338</div></div>
+    <div class="ch-info-cell"><div class="ch-info-label">Chiuso da</div><div class="ch-info-value">g22_24</div></div>
+    <div class="ch-info-cell"><div class="ch-info-label">Aperto il</div><div class="ch-info-value">25/11/2026, 00:33:47</div></div>
+    <div class="ch-info-cell"><div class="ch-info-label">Chiuso il</div><div class="ch-info-value">22/12/2026, 16:03:39</div></div>
+  </div>
+
+  <div class="ch-messages">
+    <div class="ch-date-divider"><span>mercoledì 25 novembre 2026</span></div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="ed7qq" style="background:#009688; background-image: url('https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author owner" title="Clicca per info utente" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')">ed7qq</span>
+              <span class="ch-ts" title="25/11/2026, 00:34:56">00:34</span>
+            </div>
+            <div class="ch-msg-text">Hey, I’m new to DMA and don’t really know what to buy. I work as a VALORANT booster on Eldorado, so my main priority is keeping my customers’ accounts safe.<br><br>My main gaming PC has an AMD Ryzen 7 9800X3D, and I’ve already purchased a second mini PC.<br><br>Could you explain the available firmware options for AMD, their compatibility with VALORANT, and the risks involved, including potential account and hardware bans? Which firmware would you recommend for my AMD setup?<br><br>I’m looking for something reliable and want to understand all the risks before making a purchase.</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="Elyra Support#0884" style="background:#5865f2; background-image: url('https://cdn.discordapp.com/avatars/1520801779170938880/96f9cadb55fa03b56036bce73e81b310.png?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('Elyra Support', 'Elyra Support#0884', '1520801779170938880', 'https://cdn.discordapp.com/avatars/1520801779170938880/96f9cadb55fa03b56036bce73e81b310.png?size=128', '#5865f2', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author bot" title="Clicca per info utente" onclick="showModal('Elyra Support', 'Elyra Support#0884', '1520801779170938880', 'https://cdn.discordapp.com/avatars/1520801779170938880/96f9cadb55fa03b56036bce73e81b310.png?size=128', '#5865f2', 'E')">Elyra Support<span class="ch-bot-badge">BOT</span></span>
+              <span class="ch-ts" title="25/11/2026, 00:35:00">00:35</span>
+            </div>
+            <div class="ch-msg-text">Hello! I&#039;d be happy to help you find the right setup for your needs, especially since keeping accounts safe is your top priority for boosting.<br><br>Valortant uses Vanguard (VGK), which requires specific firmware. Based on your setup and needs, here are the details regarding our firmware options and compatibility:<br><br>### VALORANT Firmware Options &amp; Compatibility<br><br>* <strong>ELYRA VMD</strong><br>  * <strong>Price:</strong> 190 EUR<br>  <em> <strong>Compatibility:</strong> <strong>INTEL ONLY.</strong> </em>(Note: Since your gaming PC uses an AMD Ryzen 7 9800X3D, <strong>this option is not compatible</strong> with your system due to the new VGK IOMMU restriction).*<br>  <br>* <strong>ELYRA 2</strong><br>  * <strong>Price:</strong> 430 EUR<br>  * <strong>Compatibility:</strong> Works with major anti-cheats, including Vanguard (VGK). <br>  * <strong>Exclusivity &amp; Safety:</strong> Highly exclusive, limited to around 10–15 slots, making it very safe for long-term undetected usage. Includes a 3-month warranty.<br><br>* <strong>ELYRA 3 (Slot Firmware)</strong><br>  * <strong>Price:</strong> 750 EUR<br>  * <strong>Compatibility:</strong> Works on <strong>both Intel and AMD</strong> (fully compatible with your Ryzen setup). Supports all anti-cheats, including Vanguard.<br>  * <strong>Exclusivity &amp; Safety:</strong> Highly exclusive, <strong>5 SLOTS ONLY</strong>. This is one of our top-tier recommendations for experienced users and competitors who want maximum security and a long-term undetected run. Includes a 3-month warranty.<br><br>* <strong>EDMA by Elyra</strong><br>  * <strong>Price:</strong> 1500 EUR custom build + subscription (100 EUR/monthly or 1200 EUR/lifetime).<br>  * <strong>Compatibility:</strong> Compatible with Windows 10/11 and modern security features like TPM, IOMMU, and Secure Boot. <br>  * <strong>Features:</strong> SMM (Ring -2) architecture with no physical DMA card required. It is invisible to all anti-cheats (including Faceit and Vanguard) and comes with a 2-year warranty, though it requires an application and review process with possible ID verification.<br><br>---<br><br>### Recommendation for Your AMD Setup<br><br>Since your gaming PC runs an <strong>AMD Ryzen 7 9800X3D</strong>, <strong>ELYRA VMD is ruled out</strong> because it requires an Intel processor. <br><br>For your specific use case as a VALORA</div>
+          </div>
+        </div>
+        <div class="ch-msg-cont">
+          <span class="ch-ts-mini" title="25/11/2026, 00:35:00">00:35</span>
+          <div class="ch-msg-text">NT booster where safety is the priority, I strongly recommend either <strong>ELYRA 3</strong> or <strong>ELYRA 2</strong>. <br>* <strong>ELYRA 3</strong> is fully compatible with your AMD CPU and offers the highest level of exclusivity (5 slots only) and security against Vanguard. <br>* <strong>ELYRA 2</strong> is also an exceptional, highly secure choice at a slightly lower price point.<br><br>### Risks and Device Emulation<br>Our firmwares feature 1:1 Real Device Emulation, DRV Scan Compatibility (Green), no warnings, legal configuration, manufacturer-approved drivers, functional BAR &amp; TLP, valid ISR count, and active device status to ensure maximum stealth against software-based anti-cheats. <br><br>Since you are already in a ticket, please state your requested items (Hardware or specific Firmware) and wait for a staff member to assist you with the finalization of your order! Let me know if you have any other questions.</div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="ed7qq" style="background:#009688; background-image: url('https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author owner" title="Clicca per info utente" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')">ed7qq</span>
+              <span class="ch-ts" title="25/11/2026, 00:36:13">00:36</span>
+            </div>
+            <div class="ch-msg-text">ELYRA 2 is for amd?</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="Elyra Support#0884" style="background:#5865f2; background-image: url('https://cdn.discordapp.com/avatars/1520801779170938880/96f9cadb55fa03b56036bce73e81b310.png?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('Elyra Support', 'Elyra Support#0884', '1520801779170938880', 'https://cdn.discordapp.com/avatars/1520801779170938880/96f9cadb55fa03b56036bce73e81b310.png?size=128', '#5865f2', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author bot" title="Clicca per info utente" onclick="showModal('Elyra Support', 'Elyra Support#0884', '1520801779170938880', 'https://cdn.discordapp.com/avatars/1520801779170938880/96f9cadb55fa03b56036bce73e81b310.png?size=128', '#5865f2', 'E')">Elyra Support<span class="ch-bot-badge">BOT</span></span>
+              <span class="ch-ts" title="25/11/2026, 00:36:15">00:36</span>
+            </div>
+            <div class="ch-msg-text">Based on our company information, ELYRA 2 supports major anti-cheats (VGK, EAC, BE) and works with supported cards (35t, 75t, 100t, ZDMA), but it does not explicitly restrict its CPU usage to Intel like ELYRA VMD does. However, please note that for VALORANT specifically, <strong>ELYRA VMD</strong> requires Intel due to the new VGK IOMMU restriction. <br><br>For an AMD setup like your Ryzen 7 9800X3D running VALORANT, <strong>ELYRA 3</strong> is explicitly confirmed to work on both Intel and AMD, whereas <strong>ELYRA 2</strong> or <strong>ELYRA 3</strong> are both top-tier choices for security. <br><br>To make sure you get the exact right fit for your specific hardware combination, please state your preferred choice and wait for a staff member to assist you with the finalization of your order!</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="49rbe9338" style="background:#2196f3; background-image: url('https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author staff" title="Clicca per info utente" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')">49rbe9338</span>
+              <span class="ch-ts" title="25/11/2026, 00:41:20">00:41</span>
+            </div>
+            <div class="ch-msg-text"><span class="ch-mention" onclick="showModal('utente', 'Unknown', '1223307392633278607', '', '#009688', 'U')">@utente</span> hello if u need human interaction @ me</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="ed7qq" style="background:#009688; background-image: url('https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author owner" title="Clicca per info utente" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')">ed7qq</span>
+              <span class="ch-ts" title="25/11/2026, 00:41:30">00:41</span>
+            </div>
+            <div class="ch-msg-text">ye</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="Elyra Support#0884" style="background:#5865f2; background-image: url('https://cdn.discordapp.com/avatars/1520801779170938880/96f9cadb55fa03b56036bce73e81b310.png?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('Elyra Support', 'Elyra Support#0884', '1520801779170938880', 'https://cdn.discordapp.com/avatars/1520801779170938880/96f9cadb55fa03b56036bce73e81b310.png?size=128', '#5865f2', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author bot" title="Clicca per info utente" onclick="showModal('Elyra Support', 'Elyra Support#0884', '1520801779170938880', 'https://cdn.discordapp.com/avatars/1520801779170938880/96f9cadb55fa03b56036bce73e81b310.png?size=128', '#5865f2', 'E')">Elyra Support<span class="ch-bot-badge">BOT</span></span>
+              <span class="ch-ts" title="25/11/2026, 00:41:34">00:41</span>
+            </div>
+            <div class="ch-msg-text">It looks like you might have sent an incomplete message, or you are ready to proceed! <br><br>Since you are already in a ticket, please state your requested items (Hardware or specific Firmware) and wait for a staff member to assist you with the finalization of your order. Let me know if you need help with anything else in the meantime!</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="ed7qq" style="background:#009688; background-image: url('https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author owner" title="Clicca per info utente" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')">ed7qq</span>
+              <span class="ch-ts" title="25/11/2026, 00:41:44">00:41</span>
+            </div>
+            <div class="ch-msg-text">whats the best for amd</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="Elyra Support#0884" style="background:#5865f2; background-image: url('https://cdn.discordapp.com/avatars/1520801779170938880/96f9cadb55fa03b56036bce73e81b310.png?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('Elyra Support', 'Elyra Support#0884', '1520801779170938880', 'https://cdn.discordapp.com/avatars/1520801779170938880/96f9cadb55fa03b56036bce73e81b310.png?size=128', '#5865f2', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author bot" title="Clicca per info utente" onclick="showModal('Elyra Support', 'Elyra Support#0884', '1520801779170938880', 'https://cdn.discordapp.com/avatars/1520801779170938880/96f9cadb55fa03b56036bce73e81b310.png?size=128', '#5865f2', 'E')">Elyra Support<span class="ch-bot-badge">BOT</span></span>
+              <span class="ch-ts" title="25/11/2026, 00:41:46">00:41</span>
+            </div>
+            <div class="ch-msg-text">Based on our company information, the best and most secure option for an AMD setup is <strong>ELYRA 3</strong>. <br><br>It is a highly exclusive slot firmware (5 slots only) that works on <strong>both Intel and AMD</strong>, supports all anti-cheats (including Vanguard for VALORANT), and is part of our top-tier ranking for long-term undetected usage. <br><br>If you would like to proceed with this or have any other questions, please state your requested items and wait for a staff member to assist you with the finalization of your order!</div>
+          </div>
+        </div>
+        <div class="ch-msg-cont">
+          <span class="ch-ts-mini" title="25/11/2026, 00:43:53">00:43</span>
+          <div class="ch-msg-text"><div class="ch-embed" style="border-left-color: #57f287"><div class="ch-embed-desc">✅ <span class="ch-mention" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')">@49rbe9338</span> has claimed this ticket.<br>Hello <span class="ch-mention" onclick="showModal('utente', 'Unknown', '1223307392633278607', '', '#009688', 'U')">@utente</span>, your issue is in good hands!</div></div></div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="49rbe9338" style="background:#2196f3; background-image: url('https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author staff" title="Clicca per info utente" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')">49rbe9338</span>
+              <span class="ch-ts" title="25/11/2026, 00:43:55">00:43</span>
+            </div>
+            <div class="ch-msg-text">what game</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="ed7qq" style="background:#009688; background-image: url('https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author owner" title="Clicca per info utente" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')">ed7qq</span>
+              <span class="ch-ts" title="25/11/2026, 00:44:02">00:44</span>
+            </div>
+            <div class="ch-msg-text">Valorant</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="49rbe9338" style="background:#2196f3; background-image: url('https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author staff" title="Clicca per info utente" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')">49rbe9338</span>
+              <span class="ch-ts" title="25/11/2026, 00:44:03">00:44</span>
+            </div>
+            <div class="ch-msg-text">and whats your budget</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="ed7qq" style="background:#009688; background-image: url('https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author owner" title="Clicca per info utente" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')">ed7qq</span>
+              <span class="ch-ts" title="25/11/2026, 00:44:16">00:44</span>
+            </div>
+            <div class="ch-msg-text">300-400usdt</div>
+          </div>
+        </div>
+        <div class="ch-msg-cont">
+          <span class="ch-ts-mini" title="25/11/2026, 00:44:41">00:44</span>
+          <div class="ch-msg-text">fuser and 100t dma card i need right?</div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="49rbe9338" style="background:#2196f3; background-image: url('https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author staff" title="Clicca per info utente" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')">49rbe9338</span>
+              <span class="ch-ts" title="25/11/2026, 00:45:58">00:45</span>
+            </div>
+            <div class="ch-msg-text">yes dma card u need</div>
+          </div>
+        </div>
+        <div class="ch-msg-cont">
+          <span class="ch-ts-mini" title="25/11/2026, 00:46:04">00:46</span>
+          <div class="ch-msg-text">fuser and aim device is optional</div>
+        </div>
+        <div class="ch-msg-cont">
+          <span class="ch-ts-mini" title="25/11/2026, 00:46:08">00:46</span>
+          <div class="ch-msg-text"><span class="ch-mention" title="ID Canale: 1458351481903120436">#🛡️・elyra-2</span></div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="ed7qq" style="background:#009688; background-image: url('https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author owner" title="Clicca per info utente" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')">ed7qq</span>
+              <span class="ch-ts" title="25/11/2026, 00:46:12">00:46</span>
+            </div>
+            <div class="ch-msg-text">my aim is fine</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="49rbe9338" style="background:#2196f3; background-image: url('https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author staff" title="Clicca per info utente" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')">49rbe9338</span>
+              <span class="ch-ts" title="25/11/2026, 00:46:14">00:46</span>
+            </div>
+            <div class="ch-msg-text">cost 430 eur</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="ed7qq" style="background:#009688; background-image: url('https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author owner" title="Clicca per info utente" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')">ed7qq</span>
+              <span class="ch-ts" title="25/11/2026, 00:46:38">00:46</span>
+            </div>
+            <div class="ch-msg-text">is it for AMD?</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="49rbe9338" style="background:#2196f3; background-image: url('https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author staff" title="Clicca per info utente" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')">49rbe9338</span>
+              <span class="ch-ts" title="25/11/2026, 00:46:44">00:46</span>
+            </div>
+            <div class="ch-msg-text">yes</div>
+          </div>
+        </div>
+        <div class="ch-msg-cont">
+          <span class="ch-ts-mini" title="25/11/2026, 00:46:46">00:46</span>
+          <div class="ch-msg-text">its written</div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="ed7qq" style="background:#009688; background-image: url('https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author owner" title="Clicca per info utente" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')">ed7qq</span>
+              <span class="ch-ts" title="25/11/2026, 00:46:47">00:46</span>
+            </div>
+            <div class="ch-msg-text">and also is it safe?</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="49rbe9338" style="background:#2196f3; background-image: url('https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author staff" title="Clicca per info utente" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')">49rbe9338</span>
+              <span class="ch-ts" title="25/11/2026, 00:46:51">00:46</span>
+            </div>
+            <div class="ch-msg-text">yes?</div>
+          </div>
+        </div>
+        <div class="ch-msg-cont">
+          <span class="ch-ts-mini" title="25/11/2026, 00:46:59">00:46</span>
+          <div class="ch-msg-text">its undetected since release</div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="ed7qq" style="background:#009688; background-image: url('https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author owner" title="Clicca per info utente" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')">ed7qq</span>
+              <span class="ch-ts" title="25/11/2026, 00:47:18">00:47</span>
+            </div>
+            <div class="ch-msg-text">Ok sounds good i will buy it on 30/11 i will need some help with the setup</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="49rbe9338" style="background:#2196f3; background-image: url('https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author staff" title="Clicca per info utente" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')">49rbe9338</span>
+              <span class="ch-ts" title="25/11/2026, 00:47:30">00:47</span>
+            </div>
+            <div class="ch-msg-text">we can flash the firmware with anydesk</div>
+          </div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="ed7qq" style="background:#009688; background-image: url('https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author owner" title="Clicca per info utente" onclick="showModal('ed7qq', 'ed7qq', '1223307392633278607', 'https://cdn.discordapp.com/avatars/1223307392633278607/a_346b33b7ef9da070cd9394af144e7a03.gif?size=128', '#009688', 'E')">ed7qq</span>
+              <span class="ch-ts" title="25/11/2026, 00:47:56">00:47</span>
+            </div>
+            <div class="ch-msg-text">Ok nice</div>
+          </div>
+        </div>
+        <div class="ch-msg-cont">
+          <span class="ch-ts-mini" title="25/11/2026, 00:48:01">00:48</span>
+          <div class="ch-msg-text">this is my 2nd pc<div class="ch-attachment"><img src="data:image/webp;base64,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" alt="Image" loading="lazy" style="max-width: 100%; max-height: 400px; border-radius: 4px;"></div></div>
+        </div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="49rbe9338" style="background:#2196f3; background-image: url('https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author staff" title="Clicca per info utente" onclick="showModal('49rbe9338', '49rbe9338', '1043677410555596830', 'https://cdn.discordapp.com/avatars/1043677410555596830/1f66deb1a00360efd45c72f9b5cb94df.png?size=128', '#2196f3', '4')">49rbe9338</span>
+              <span class="ch-ts" title="25/11/2026, 00:58:13">00:58</span>
+            </div>
+            <div class="ch-msg-text">it works</div>
+          </div>
+        </div><div class="ch-date-divider"><span>giovedì 26 novembre 2026</span></div>
+        <div class="ch-msg-group">
+          <div class="ch-avatar" title="g22_24" style="background:#9c27b0; background-image: url('https://cdn.discordapp.com/avatars/949445942740918312/6403c6dbabe1a26e93b73455f731dac8.png?size=128'); background-size: cover; cursor: pointer;" onclick="showModal('g22_24', 'g22_24', '949445942740918312', 'https://cdn.discordapp.com/avatars/949445942740918312/6403c6dbabe1a26e93b73455f731dac8.png?size=128', '#9c27b0', 'G')"></div>
+          <div class="ch-msg-body">
+            <div class="ch-msg-header">
+              <span class="ch-author other" title="Clicca per info utente" onclick="showModal('g22_24', 'g22_24', '949445942740918312', 'https://cdn.discordapp.com/avatars/949445942740918312/6403c6dbabe1a26e93b73455f731dac8.png?size=128', '#9c27b0', 'G')">g22_24</span>
+              <span class="ch-ts" title="26/11/2026, 08:34:36">08:34</span>
+            </div>
+            <div class="ch-msg-text"><span class="ch-mention" onclick="showModal('utente', 'Unknown', '1223307392633278607', '', '#009688', 'U')">@utente</span> interested or can i close?</div>
+          </div>
+        </div>
+  </div>
+
+  <div class="ch-footer">
+    Transcript generato da <strong>Elyra Support</strong>
+    &mdash; 22/12/2026, 16:03:39
+    &mdash; 34 messaggi &mdash; ID: 1574915967308406845
+  </div>
+
+  <div id="user-modal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-card">
+      <div class="modal-banner"></div>
+      <div class="modal-avatar-wrapper">
+        <div class="modal-avatar"><span id="modal-initial"></span><img id="modal-avatar-img" src=""></div>
+      </div>
+      <div class="modal-content-p">
+        <div class="modal-username" id="modal-username"></div>
+        <div class="modal-tag" id="modal-tag"></div>
+        <div class="modal-divider"></div>
+        <div class="modal-section">
+          <h3>ID DISCORD</h3>
+          <p id="modal-id"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showModal(username, tag, id, avatar, color, initial) {
+      document.getElementById('modal-username').innerText = username;
+      document.getElementById('modal-tag').innerText = tag;
+      document.getElementById('modal-id').innerText = id;
+      document.querySelector('.modal-banner').style.backgroundColor = color;
+      const img = document.getElementById('modal-avatar-img');
+      const initSpan = document.getElementById('modal-initial');
+      if(avatar) { img.src = avatar; img.style.display = 'block'; initSpan.style.display = 'none'; }
+      else { img.style.display = 'none'; initSpan.innerText = initial; initSpan.style.display = 'block'; document.querySelector('.modal-avatar').style.backgroundColor = color; }
+      document.getElementById('user-modal').classList.add('open');
+    }
+    function closeModal(e) {
+      if(e.target.id === 'user-modal') {
+        document.getElementById('user-modal').classList.remove('open');
+      }
+    }
+  </script>
+</body>
+</html>
